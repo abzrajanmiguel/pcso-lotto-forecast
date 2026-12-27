@@ -355,6 +355,23 @@ def main() -> None:
 
     digest_md = f"# PCSO Daily Forecast ({digest['generated_at']} PHT)\n\n" + "\n".join(push_lines) + "\n"
     (out_dir / "daily_digest.md").write_text(digest_md, encoding="utf-8")
+
+    # Export flat CSVs for live Google Sheets IMPORTDATA() sync
+    pd.DataFrame(upcoming).to_csv(out_dir / "upcoming_forecasts.csv", index=False)
+    ledger_rows = [
+        {
+            "draw_date": e.get("draw_date", ""),
+            "slot": e.get("slot", "9:00 PM"),
+            "code": e.get("code", ""),
+            "game": e.get("name", ""),
+            "ensemble_pick": e.get("pick_display", ""),
+            "actual_result": e.get("actual", "Pending"),
+            "status": ("WIN" if e.get("won_prize") else "MISS") if e.get("scored") else "PENDING",
+        }
+        for e in ledger[::-1]
+    ]
+    pd.DataFrame(ledger_rows).to_csv(out_dir / "forecast_ledger.csv", index=False)
+
     send_phone_push(f"PCSO Lotto Update ({target_day.date()})", "\n".join(push_lines))
     print("Daily runner complete. Dashboard written to", out_dir / "index.html")
 
