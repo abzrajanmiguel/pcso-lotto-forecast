@@ -33,7 +33,11 @@
       51
     ],
     "pick_display": "12-14-21-31-47-51",
-    "scored": false
+    "scored": true,
+    "actual": "02-15-36-42-43-50 (0/6)",
+    "hits": 0,
+    "matched": [],
+    "won_prize": false
   },
   {
     "code": "6-49",
@@ -49,7 +53,11 @@
       45
     ],
     "pick_display": "07-13-29-39-41-45",
-    "scored": false
+    "scored": true,
+    "actual": "01-12-16-33-44-46 (0/6)",
+    "hits": 0,
+    "matched": [],
+    "won_prize": false
   },
   {
     "code": "6-55",
@@ -110,7 +118,11 @@
       5
     ],
     "pick_display": "4-1-5",
-    "scored": false
+    "scored": true,
+    "actual": "3-6-8 (0)",
+    "exact_win": false,
+    "rambolito_win": false,
+    "won_prize": false
   },
   {
     "code": "3d",
@@ -123,7 +135,11 @@
       5
     ],
     "pick_display": "4-1-5",
-    "scored": false
+    "scored": true,
+    "actual": "7-1-3 (0)",
+    "exact_win": false,
+    "rambolito_win": false,
+    "won_prize": false
   },
   {
     "code": "3d",
@@ -136,7 +152,11 @@
       5
     ],
     "pick_display": "4-1-5",
-    "scored": false
+    "scored": true,
+    "actual": "4-8-1 (0)",
+    "exact_win": false,
+    "rambolito_win": false,
+    "won_prize": false
   },
   {
     "code": "2d",
@@ -148,7 +168,11 @@
       17
     ],
     "pick_display": "03-17",
-    "scored": false
+    "scored": true,
+    "actual": "26-21 (0)",
+    "exact_win": false,
+    "rambolito_win": false,
+    "won_prize": false
   },
   {
     "code": "2d",
@@ -160,7 +184,11 @@
       17
     ],
     "pick_display": "14-17",
-    "scored": false
+    "scored": true,
+    "actual": "24-27 (0)",
+    "exact_win": false,
+    "rambolito_win": false,
+    "won_prize": false
   },
   {
     "code": "2d",
@@ -172,7 +200,11 @@
       17
     ],
     "pick_display": "14-17",
-    "scored": false
+    "scored": true,
+    "actual": "04-12 (0)",
+    "exact_win": false,
+    "rambolito_win": false,
+    "won_prize": false
   },
   {
     "code": "4d",
@@ -202,6 +234,113 @@
       4
     ],
     "pick_display": "1-5-6-6-3-4",
+    "scored": false
+  },
+  {
+    "code": "6-58",
+    "name": "Ultra Lotto 6/58",
+    "draw_date": "2026-12-29",
+    "slot": "9:00 PM",
+    "ensemble_pick": [
+      12,
+      14,
+      21,
+      29,
+      33,
+      47
+    ],
+    "pick_display": "12-14-21-29-33-47",
+    "scored": false
+  },
+  {
+    "code": "6-49",
+    "name": "Super Lotto 6/49",
+    "draw_date": "2026-12-29",
+    "slot": "9:00 PM",
+    "ensemble_pick": [
+      7,
+      13,
+      20,
+      29,
+      39,
+      44
+    ],
+    "pick_display": "07-13-20-29-39-44",
+    "scored": false
+  },
+  {
+    "code": "3d",
+    "name": "3D Lotto (Swertres)",
+    "draw_date": "2026-12-28",
+    "slot": "2:00 PM",
+    "ensemble_pick": [
+      4,
+      3,
+      1
+    ],
+    "pick_display": "4-3-1",
+    "scored": false
+  },
+  {
+    "code": "3d",
+    "name": "3D Lotto (Swertres)",
+    "draw_date": "2026-12-28",
+    "slot": "5:00 PM",
+    "ensemble_pick": [
+      4,
+      3,
+      1
+    ],
+    "pick_display": "4-3-1",
+    "scored": false
+  },
+  {
+    "code": "3d",
+    "name": "3D Lotto (Swertres)",
+    "draw_date": "2026-12-28",
+    "slot": "9:00 PM",
+    "ensemble_pick": [
+      4,
+      1,
+      1
+    ],
+    "pick_display": "4-1-1",
+    "scored": false
+  },
+  {
+    "code": "2d",
+    "name": "2D Lotto (EZ2)",
+    "draw_date": "2026-12-28",
+    "slot": "2:00 PM",
+    "ensemble_pick": [
+      26,
+      18
+    ],
+    "pick_display": "26-18",
+    "scored": false
+  },
+  {
+    "code": "2d",
+    "name": "2D Lotto (EZ2)",
+    "draw_date": "2026-12-28",
+    "slot": "5:00 PM",
+    "ensemble_pick": [
+      26,
+      18
+    ],
+    "pick_display": "26-18",
+    "scored": false
+  },
+  {
+    "code": "2d",
+    "name": "2D Lotto (EZ2)",
+    "draw_date": "2026-12-28",
+    "slot": "9:00 PM",
+    "ensemble_pick": [
+      26,
+      18
+    ],
+    "pick_display": "26-18",
     "scored": false
   }
 ]
