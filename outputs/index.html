@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="theme-color" content="#0f172a" />
+<title>PCSO Lotto ML &amp; Time-Series Tracker</title>
+<style>
+  :root { --bg:#0f172a; --card:#1e293b; --border:#334155; --text:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; --gold:#fde047; }
+  * { box-sizing:border-box; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); margin:0; padding:16px 14px 40px; }
+  .wrap { max-width:720px; margin:0 auto; }
+  h1 { font-size:1.35rem; margin:0 0 4px; letter-spacing:-0.01em; }
+  .meta { color:var(--muted); font-size:0.82rem; margin-bottom:14px; }
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:14px; }
+  .stat { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:10px; text-align:center; }
+  .stat .num { font-size:1.15rem; font-weight:700; color:var(--accent); }
+  .stat .lbl { font-size:0.72rem; color:var(--muted); margin-top:2px; }
+  .tabs { display:flex; gap:8px; margin-bottom:14px; }
+  .tab { flex:1; background:var(--card); color:var(--muted); border:1px solid var(--border); border-radius:999px; padding:8px 10px; font-size:0.82rem; font-weight:600; cursor:pointer; }
+  .tab.active { background:var(--accent); color:#0f172a; border-color:var(--accent); }
+  .grid { display:grid; grid-template-columns:1fr; gap:10px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px; }
+  .card.hidden { display:none; }
+  .row-top { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .tag { font-size:0.74rem; color:var(--accent); font-weight:600; text-transform:uppercase; letter-spacing:0.04em; }
+  .pill { font-size:0.65rem; font-weight:700; padding:2px 7px; border-radius:999px; }
+  .pill.jackpot { background:#7c3aed33; color:#c4b5fd; border:1px solid #7c3aed66; }
+  .pill.digit { background:#0ea5e933; color:#7dd3fc; border:1px solid #0ea5e966; }
+  .card h3 { margin:5px 0 8px; font-size:1.05rem; }
+  .pick { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:1.3rem; font-weight:800; color:var(--gold); letter-spacing:0.06em; }
+  .sub { font-size:0.79rem; color:#cbd5e1; margin-top:6px; line-height:1.4; }
+  h2 { font-size:1.02rem; margin:22px 0 8px; }
+  .table-wrap { overflow-x:auto; border-radius:10px; border:1px solid var(--border); }
+  table { width:100%; border-collapse:collapse; font-size:0.8rem; background:var(--card); }
+  th, td { padding:8px; text-align:left; border-bottom:1px solid var(--border); }
+  th { color:var(--muted); font-weight:600; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.78rem; }
+  .muted { color:var(--muted); font-size:0.72rem; }
+  .badge { padding:2px 8px; border-radius:999px; font-weight:700; font-size:0.7rem; }
+  .win { background:#16a34a; color:#fff; }
+  .miss { background:#475569; color:#e2e8f0; }
+  details { margin-top:18px; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:12px; }
+  summary { font-weight:600; font-size:0.9rem; cursor:pointer; color:var(--accent); }
+  details img { width:100%; border-radius:8px; margin-top:10px; background:#fff; }
+  .note { margin-top:16px; font-size:0.76rem; color:var(--muted); line-height:1.45; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>PCSO Lotto ML &amp; Time-Series Tracker</h1>
+  <div class="meta">Updated 2026-12-27 10:17 PHT · All 9 Official PCSO Games</div>
+  <div class="stats">
+    <div class="stat"><div class="num">9</div><div class="lbl">Games Modeled</div></div>
+    <div class="stat"><div class="num">2</div><div class="lbl">Live Draws Scored</div></div>
+    <div class="stat"><div class="num">0</div><div class="lbl">Prize Hits</div></div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" onclick="filterCat('all', this)">All (13)</button>
+    <button class="tab" onclick="filterCat('jackpot', this)">Jackpot 6/N</button>
+    <button class="tab" onclick="filterCat('digit', this)">2D / 3D / 4D / 6D</button>
+  </div>
+  <div class="grid"><div class='card' data-cat='digit'><div class='row-top'><span class='tag'>2026-12-27 · 2:00 PM</span><span class='pill digit'>DIGIT</span></div><h3>2D Lotto (EZ2)</h3><div class='pick'>03-17</div><div class='sub'>Top-3 Ensemble: 03-17 | 03-18 | 03-16</div></div><div class='card' data-cat='digit'><div class='row-top'><span class='tag'>2026-12-27 · 2:00 PM</span><span class='pill digit'>DIGIT</span></div><h3>3D Lotto (Swertres)</h3><div class='pick'>4-1-5</div><div class='sub'>Top-3 Ensemble: 4-1-5 | 3-1-5 | 1-1-5</div></div><div class='card' data-cat='digit'><div class='row-top'><span class='tag'>2026-12-27 · 5:00 PM</span><span class='pill digit'>DIGIT</span></div><h3>2D Lotto (EZ2)</h3><div class='pick'>14-17</div><div class='sub'>Top-3 Ensemble: 14-17 | 21-17 | 03-17</div></div><div class='card' data-cat='digit'><div class='row-top'><span class='tag'>2026-12-27 · 5:00 PM</span><span class='pill digit'>DIGIT</span></div><h3>3D Lotto (Swertres)</h3><div class='pick'>4-1-5</div><div class='sub'>Top-3 Ensemble: 4-1-5 | 3-1-5 | 1-1-5</div></div><div class='card' data-cat='digit'><div class='row-top'><span class='tag'>2026-12-27 · 9:00 PM</span><span class='pill digit'>DIGIT</span></div><h3>2D Lotto (EZ2)</h3><div class='pick'>14-17</div><div class='sub'>Top-3 Ensemble: 14-17 | 14-29 | 14-16</div></div><div class='card' data-cat='digit'><div class='row-top'><span class='tag'>2026-12-27 · 9:00 PM</span><span class='pill digit'>DIGIT</span></div><h3>3D Lotto (Swertres)</h3><div class='pick'>4-1-5</div><div class='sub'>Top-3 Ensemble: 4-1-5 | 3-1-5 | 1-1-5</div></div><div class='card' data-cat='jackpot'><div class='row-top'><span class='tag'>2026-12-27 · 9:00 PM</span><span class='pill jackpot'>JACKPOT</span></div><h3>Super Lotto 6/49</h3><div class='pick'>07-13-29-39-41-45</div><div class='sub'>Anti-Popular (>31): 37-39-41-42-44-45</div></div><div class='card' data-cat='jackpot'><div class='row-top'><span class='tag'>2026-12-27 · 9:00 PM</span><span class='pill jackpot'>JACKPOT</span></div><h3>Ultra Lotto 6/58</h3><div class='pick'>12-14-21-31-47-51</div><div class='sub'>Anti-Popular (>31): 39-44-47-48-51-55</div></div><div class='card' data-cat='digit'><div class='row-top'><span class='tag'>2026-12-28 · 9:00 PM</span><span class='pill digit'>DIGIT</span></div><h3>4D Lotto</h3><div class='pick'>5-5-3-3</div><div class='sub'>Top-3 Ensemble: 5-5-3-3 | 5-5-5-3 | 5-5-3-2</div></div><div class='card' data-cat='jackpot'><div class='row-top'><span class='tag'>2026-12-28 · 9:00 PM</span><span class='pill jackpot'>JACKPOT</span></div><h3>Mega Lotto 6/45</h3><div class='pick'>06-18-24-27-29-38</div><div class='sub'>Anti-Popular (>31): 32-34-37-38-40-41</div></div><div class='card' data-cat='jackpot'><div class='row-top'><span class='tag'>2026-12-28 · 9:00 PM</span><span class='pill jackpot'>JACKPOT</span></div><h3>Grand Lotto 6/55</h3><div class='pick'>20-23-28-36-44-48</div><div class='sub'>Anti-Popular (>31): 36-39-42-44-48-49</div></div><div class='card' data-cat='jackpot'><div class='row-top'><span class='tag'>2026-12-29 · 9:00 PM</span><span class='pill jackpot'>JACKPOT</span></div><h3>Lotto 6/42</h3><div class='pick'>15-18-28-31-34-35</div><div class='sub'>Anti-Popular (>31): 33-34-35-36-37-41</div></div><div class='card' data-cat='digit'><div class='row-top'><span class='tag'>2026-12-29 · 9:00 PM</span><span class='pill digit'>DIGIT</span></div><h3>6D Lotto</h3><div class='pick'>1-5-6-6-3-4</div><div class='sub'>Top-3 Ensemble: 1-5-6-6-3-4 | 1-5-6-6-4-4 | 1-5-6-6-5-4</div></div></div>
+  <h2>Live Win / Loss Ledger</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Date</th><th>Game</th><th>Pick</th><th>Actual</th><th>Result</th></tr></thead>
+      <tbody><tr><td>2026-12-26<br><span class='muted'>9:00 PM</span></td><td>Lotto 6/42</td><td><code>15-18-28-31-33-35</code></td><td><code>01-16-29-30-33-40 (1/6)</code></td><td><span class='badge miss'>MISS</span></td></tr><tr><td>2026-12-26<br><span class='muted'>9:00 PM</span></td><td>Grand Lotto 6/55</td><td><code>18-20-23-29-42-48</code></td><td><code>15-20-21-32-37-41 (1/6)</code></td><td><span class='badge miss'>MISS</span></td></tr></tbody>
+    </table>
+  </div>
+  <details>
+    <summary>View Walk-Forward Backtest &amp; Randomness Audit Charts</summary>
+    <img src="backtest_comparison.png" alt="Walk-forward backtest comparison" loading="lazy" />
+    <img src="randomness_and_frequencies.png" alt="Randomness audit and ball frequencies" loading="lazy" />
+    <img src="arima_sum_658.png" alt="ARIMA 6/58 draw sum forecast" loading="lazy" />
+  </details>
+  <div class="note">Statistical &amp; ML benchmark only. Walk-forward validation confirms PCSO draws behave like a memoryless random process—every combination has identical true mathematical odds.</div>
+</div>
+<script>
+function filterCat(cat, btn) {
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.card').forEach(c => {
+    c.classList.toggle('hidden', cat !== 'all' && c.dataset.cat !== cat);
+  });
+}
+</script>
+</body></html>

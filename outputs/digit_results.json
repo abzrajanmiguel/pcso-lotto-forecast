@@ -1,0 +1,1063 @@
+{
+  "6d": {
+    "code": "6d",
+    "name": "6D Lotto",
+    "date_range": [
+      "2022-01-04",
+      "2026-12-26"
+    ],
+    "last_draw": {
+      "date": "2026-12-26",
+      "time": "21:00",
+      "combo": "1-0-0-3-5-9"
+    },
+    "audit": {
+      "n_draws": 770,
+      "chi2_total": 45.324675324675326,
+      "chi2_pvalue": 0.7936361661490436,
+      "per_pos_chi2_pvalues": [
+        0.9605812877015295,
+        0.46035653829387924,
+        0.7905717511226734,
+        0.5872205041242728,
+        0.6627923542533274,
+        0.13088711037476264
+      ],
+      "lb_sum_lag1_p": 0.41634233390402287,
+      "lb_sum_lag10_p": 0.0671818481793103,
+      "exact_consec_repeats": 0,
+      "expected_consec_repeats": 0.000769
+    },
+    "metrics": {
+      "Uniform_Baseline": {
+        "test_draws": 120,
+        "nll": 2.302585092994046,
+        "uniform_nll": 2.302585092994046,
+        "ll_skill_pct": 0.0,
+        "pos_accuracy_pct": 11.38888888888889,
+        "expected_pos_acc_pct": 10.0,
+        "exact_straight_hits": 0,
+        "rambolito_hits": 0,
+        "last2_exact_hits": 1
+      },
+      "EWMA_TS": {
+        "test_draws": 120,
+        "nll": 2.4191659629375613,
+        "uniform_nll": 2.302585092994046,
+        "ll_skill_pct": -5.063042851194943,
+        "pos_accuracy_pct": 10.416666666666668,
+        "expected_pos_acc_pct": 10.0,
+        "exact_straight_hits": 0,
+        "rambolito_hits": 0,
+        "last2_exact_hits": 0
+      },
+      "Markov_TS": {
+        "test_draws": 120,
+        "nll": 2.36481740726019,
+        "uniform_nll": 2.302585092994046,
+        "ll_skill_pct": -2.702715068185535,
+        "pos_accuracy_pct": 9.027777777777777,
+        "expected_pos_acc_pct": 10.0,
+        "exact_straight_hits": 0,
+        "rambolito_hits": 0,
+        "last2_exact_hits": 0
+      },
+      "ARIMA_TS": {
+        "test_draws": 120,
+        "nll": 2.4198512776998204,
+        "uniform_nll": 2.302585092994046,
+        "ll_skill_pct": -5.092805693156532,
+        "pos_accuracy_pct": 10.13888888888889,
+        "expected_pos_acc_pct": 10.0,
+        "exact_straight_hits": 0,
+        "rambolito_hits": 0,
+        "last2_exact_hits": 1
+      },
+      "LogReg_ML": {
+        "test_draws": 120,
+        "nll": 2.3024202421791458,
+        "uniform_nll": 2.302585092994046,
+        "ll_skill_pct": 0.0071593799248370615,
+        "pos_accuracy_pct": 10.416666666666668,
+        "expected_pos_acc_pct": 10.0,
+        "exact_straight_hits": 0,
+        "rambolito_hits": 0,
+        "last2_exact_hits": 1
+      },
+      "HistGBDT_ML": {
+        "test_draws": 120,
+        "nll": 2.3047102606335454,
+        "uniform_nll": 2.302585092994046,
+        "ll_skill_pct": -0.09229485789539194,
+        "pos_accuracy_pct": 9.86111111111111,
+        "expected_pos_acc_pct": 10.0,
+        "exact_straight_hits": 0,
+        "rambolito_hits": 2,
+        "last2_exact_hits": 1
+      },
+      "MLP_NeuralNet": {
+        "test_draws": 120,
+        "nll": 2.418452388357478,
+        "uniform_nll": 2.302585092994046,
+        "ll_skill_pct": -5.032052700939271,
+        "pos_accuracy_pct": 9.305555555555555,
+        "expected_pos_acc_pct": 10.0,
+        "exact_straight_hits": 0,
+        "rambolito_hits": 0,
+        "last2_exact_hits": 1
+      },
+      "Ensemble_ML_TS": {
+        "test_draws": 120,
+        "nll": 2.3222997360594486,
+        "uniform_nll": 2.302585092994046,
+        "ll_skill_pct": -0.8561960695996573,
+        "pos_accuracy_pct": 10.13888888888889,
+        "expected_pos_acc_pct": 10.0,
+        "exact_straight_hits": 0,
+        "rambolito_hits": 0,
+        "last2_exact_hits": 1
+      }
+    },
+    "forecasts": [
+      {
+        "date": "2026-12-29",
+        "slot": "9:00 PM",
+        "model_top1": {
+          "EWMA_TS": "1-3-9-0-5-4",
+          "Markov_TS": "8-8-0-7-3-4",
+          "ARIMA_TS": "5-4-5-5-4-4",
+          "LogReg_ML": "2-1-9-0-1-7",
+          "HistGBDT_ML": "6-9-0-3-1-0",
+          "MLP_NeuralNet": "1-5-1-3-0-0",
+          "Ensemble_ML_TS": "1-5-6-6-3-4"
+        },
+        "ensemble_top3": [
+          {
+            "combo": "1-5-6-6-3-4",
+            "numbers": [
+              1,
+              5,
+              6,
+              6,
+              3,
+              4
+            ],
+            "joint_prob_pct": 0.0003200455590336972
+          },
+          {
+            "combo": "1-5-6-6-4-4",
+            "numbers": [
+              1,
+              5,
+              6,
+              6,
+              4,
+              4
+            ],
+            "joint_prob_pct": 0.0003185623609835442
+          },
+          {
+            "combo": "1-5-6-6-5-4",
+            "numbers": [
+              1,
+              5,
+              6,
+              6,
+              5,
+              4
+            ],
+            "joint_prob_pct": 0.00031390110825279014
+          }
+        ]
+      }
+    ]
+  },
+  "4d": {
+    "code": "4d",
+    "name": "4D Lotto",
+    "date_range": [
+      "2022-01-03",
+      "2026-12-25"
+    ],
+    "last_draw": {
+      "date": "2026-12-25",
+      "time": "21:00",
+      "combo": "5-2-2-1"
+    },
+    "audit": {
+      "n_draws": 773,
+      "chi2_total": 30.17335058214748,
+      "chi2_pvalue": 0.7414723693240479,
+      "per_pos_chi2_pvalues": [
+        0.5371474968180151,
+        0.8210353815276521,
+        0.7625986196850632,
+        0.2568723006424183
+      ],
+      "lb_sum_lag1_p": 0.4115043935703593,
+      "lb_sum_lag10_p": 0.2966775537736599,
+      "exact_consec_repeats": 0,
+      "expected_consec_repeats": 0.0772
+    },
+    "metrics": {
+      "Uniform_Baseline": {
+        "test_draws": 120,
+        "nll": 2.3025850929940455,
+        "uniform_nll": 2.302585092994046,
+        "ll_skill_pct": 2.220446049250313e-14,
+        "pos_accuracy_pct": 14.374999999999998,
+        "expected_pos_acc_pct": 10.0,
+        "exact_straight_hits": 1,
+        "rambolito_hits": 1,
+        "last2_exact_hits": 3
+      },
+      "EWMA_TS": {
+        "test_draws": 120,
+        "nll": 2.429948082225175,
+        "uniform_nll": 2.302585092994046,
+        "ll_skill_pct": -5.531304342178278,
+        "pos_accuracy_pct": 9.166666666666666,
+        "expected_pos_acc_pct": 10.0,
+        "exact_straight_hits": 0,
+        "rambolito_hits": 0,
+        "last2_exact_hits": 0
+      },
+      "Markov_TS": {
+        "test_draws": 120,
+        "nll": 2.3559540123337563,
+        "uniform_nll": 2.302585092994046,
+        "ll_skill_pct": -2.3177827174375887,
+        "pos_accuracy_pct": 10.625,
+        "expected_pos_acc_pct": 10.0,
+        "exact_straight_hits": 0,
+        "rambolito_hits": 0,
+        "last2_exact_hits": 2
+      },
+      "ARIMA_TS": {
+        "test_draws": 120,
+        "nll": 2.4375872798242475,
+        "uniform_nll": 2.302585092994046,
+        "ll_skill_pct": -5.863070478522836,
+        "pos_accuracy_pct": 11.666666666666666,
+        "expected_pos_acc_pct": 10.0,
+        "exact_straight_hits": 0,
+        "rambolito_hits": 0,
+        "last2_exact_hits": 3
+      },
+      "LogReg_ML": {
+        "test_draws": 120,
+        "nll": 2.304592773374345,
+        "uniform_nll": 2.302585092994046,
+        "ll_skill_pct": -0.08719245105892615,
+        "pos_accuracy_pct": 10.0,
+        "expected_pos_acc_pct": 10.0,
+        "exact_straight_hits": 0,
+        "rambolito_hits": 0,
+        "last2_exact_hits": 1
+      },
+      "HistGBDT_ML": {
+        "test_draws": 120,
+        "nll": 2.3012478797248437,
+        "uniform_nll": 2.302585092994046,
+        "ll_skill_pct": 0.05807443439422855,
+        "pos_accuracy_pct": 13.125,
+        "expected_pos_acc_pct": 10.0,
+        "exact_straight_hits": 0,
+        "rambolito_hits": 0,
+        "last2_exact_hits": 0
+      },
+      "MLP_NeuralNet": {
+        "test_draws": 120,
+        "nll": 2.4300790853688055,
+        "uniform_nll": 2.302585092994046,
+        "ll_skill_pct": -5.536993736417339,
+        "pos_accuracy_pct": 10.0,
+        "expected_pos_acc_pct": 10.0,
+        "exact_straight_hits": 0,
+        "rambolito_hits": 0,
+        "last2_exact_hits": 1
+      },
+      "Ensemble_ML_TS": {
+        "test_draws": 120,
+        "nll": 2.3260694918088416,
+        "uniform_nll": 2.302585092994046,
+        "ll_skill_pct": -1.0199144816080974,
+        "pos_accuracy_pct": 7.916666666666666,
+        "expected_pos_acc_pct": 10.0,
+        "exact_straight_hits": 0,
+        "rambolito_hits": 0,
+        "last2_exact_hits": 1
+      }
+    },
+    "forecasts": [
+      {
+        "date": "2026-12-28",
+        "slot": "9:00 PM",
+        "model_top1": {
+          "EWMA_TS": "5-9-0-6",
+          "Markov_TS": "5-5-0-2",
+          "ARIMA_TS": "5-4-4-4",
+          "LogReg_ML": "6-3-4-3",
+          "HistGBDT_ML": "0-0-4-1",
+          "MLP_NeuralNet": "3-1-3-3",
+          "Ensemble_ML_TS": "5-5-3-3"
+        },
+        "ensemble_top3": [
+          {
+            "combo": "5-5-3-3",
+            "numbers": [
+              5,
+              5,
+              3,
+              3
+            ],
+            "joint_prob_pct": 0.0225556779791805
+          },
+          {
+            "combo": "5-5-5-3",
+            "numbers": [
+              5,
+              5,
+              5,
+              3
+            ],
+            "joint_prob_pct": 0.021787805432937093
+          },
+          {
+            "combo": "5-5-3-2",
+            "numbers": [
+              5,
+              5,
+              3,
+              2
+            ],
+            "joint_prob_pct": 0.021176659348869697
+          }
+        ]
+      }
+    ]
+  },
+  "3d": {
+    "code": "3d",
+    "name": "3D Lotto (Swertres)",
+    "date_range": [
+      "2022-08-01",
+      "2026-12-26"
+    ],
+    "last_draw": {
+      "date": "2026-12-26",
+      "time": "21:00",
+      "combo": "4-1-6"
+    },
+    "audit": {
+      "n_draws": 4773,
+      "chi2_total": 20.272993924156715,
+      "chi2_pvalue": 0.819106634996804,
+      "per_pos_chi2_pvalues": [
+        0.787346657245783,
+        0.6408277863286875,
+        0.5550270275062674
+      ],
+      "lb_sum_lag1_p": 0.6525701073840409,
+      "lb_sum_lag10_p": 0.869832051989289,
+      "exact_consec_repeats": 7,
+      "expected_consec_repeats": 4.772
+    },
+    "metrics": {
+      "Uniform_Baseline": {
+        "test_draws": 120,
+        "nll": 2.302585092994046,
+        "uniform_nll": 2.302585092994046,
+        "ll_skill_pct": 0.0,
+        "pos_accuracy_pct": 11.38888888888889,
+        "expected_pos_acc_pct": 10.0,
+        "exact_straight_hits": 0,
+        "rambolito_hits": 0,
+        "last2_exact_hits": 2
+      },
+      "EWMA_TS": {
+        "test_draws": 120,
+        "nll": 2.4265532274389416,
+        "uniform_nll": 2.302585092994046,
+        "ll_skill_pct": -5.383867672125864,
+        "pos_accuracy_pct": 10.277777777777777,
+        "expected_pos_acc_pct": 10.0,
+        "exact_straight_hits": 1,
+        "rambolito_hits": 1,
+        "last2_exact_hits": 3
+      },
+      "Markov_TS": {
+        "test_draws": 120,
+        "nll": 2.313056474435305,
+        "uniform_nll": 2.302585092994046,
+        "ll_skill_pct": -0.4547663177842942,
+        "pos_accuracy_pct": 9.722222222222223,
+        "expected_pos_acc_pct": 10.0,
+        "exact_straight_hits": 0,
+        "rambolito_hits": 1,
+        "last2_exact_hits": 3
+      },
+      "ARIMA_TS": {
+        "test_draws": 120,
+        "nll": 2.3953229785330934,
+        "uniform_nll": 2.302585092994046,
+        "ll_skill_pct": -4.02755519529836,
+        "pos_accuracy_pct": 11.11111111111111,
+        "expected_pos_acc_pct": 10.0,
+        "exact_straight_hits": 0,
+        "rambolito_hits": 0,
+        "last2_exact_hits": 0
+      },
+      "LogReg_ML": {
+        "test_draws": 120,
+        "nll": 2.3042444807002176,
+        "uniform_nll": 2.302585092994046,
+        "ll_skill_pct": -0.07206629241285345,
+        "pos_accuracy_pct": 10.0,
+        "expected_pos_acc_pct": 10.0,
+        "exact_straight_hits": 0,
+        "rambolito_hits": 1,
+        "last2_exact_hits": 1
+      },
+      "HistGBDT_ML": {
+        "test_draws": 120,
+        "nll": 2.3059911383232814,
+        "uniform_nll": 2.302585092994046,
+        "ll_skill_pct": -0.1479226691599278,
+        "pos_accuracy_pct": 8.055555555555555,
+        "expected_pos_acc_pct": 10.0,
+        "exact_straight_hits": 0,
+        "rambolito_hits": 1,
+        "last2_exact_hits": 1
+      },
+      "MLP_NeuralNet": {
+        "test_draws": 120,
+        "nll": 2.4079160711343106,
+        "uniform_nll": 2.302585092994046,
+        "ll_skill_pct": -4.574466257978904,
+        "pos_accuracy_pct": 6.944444444444445,
+        "expected_pos_acc_pct": 10.0,
+        "exact_straight_hits": 0,
+        "rambolito_hits": 0,
+        "last2_exact_hits": 0
+      },
+      "Ensemble_ML_TS": {
+        "test_draws": 120,
+        "nll": 2.3167094162387345,
+        "uniform_nll": 2.302585092994046,
+        "ll_skill_pct": -0.6134115645786142,
+        "pos_accuracy_pct": 8.61111111111111,
+        "expected_pos_acc_pct": 10.0,
+        "exact_straight_hits": 0,
+        "rambolito_hits": 1,
+        "last2_exact_hits": 0
+      }
+    },
+    "forecasts": [
+      {
+        "date": "2026-12-27",
+        "slot": "2:00 PM",
+        "model_top1": {
+          "EWMA_TS": "4-9-7",
+          "Markov_TS": "2-6-2",
+          "ARIMA_TS": "4-5-5",
+          "LogReg_ML": "3-1-5",
+          "HistGBDT_ML": "5-5-2",
+          "MLP_NeuralNet": "1-1-1",
+          "Ensemble_ML_TS": "4-1-5"
+        },
+        "ensemble_top3": [
+          {
+            "combo": "4-1-5",
+            "numbers": [
+              4,
+              1,
+              5
+            ],
+            "joint_prob_pct": 0.1554314184582796
+          },
+          {
+            "combo": "3-1-5",
+            "numbers": [
+              3,
+              1,
+              5
+            ],
+            "joint_prob_pct": 0.15437505515331276
+          },
+          {
+            "combo": "1-1-5",
+            "numbers": [
+              1,
+              1,
+              5
+            ],
+            "joint_prob_pct": 0.15100207312766087
+          }
+        ]
+      },
+      {
+        "date": "2026-12-27",
+        "slot": "5:00 PM",
+        "model_top1": {
+          "EWMA_TS": "4-9-7",
+          "Markov_TS": "2-6-2",
+          "ARIMA_TS": "4-5-5",
+          "LogReg_ML": "3-1-5",
+          "HistGBDT_ML": "5-5-2",
+          "MLP_NeuralNet": "1-1-1",
+          "Ensemble_ML_TS": "4-1-5"
+        },
+        "ensemble_top3": [
+          {
+            "combo": "4-1-5",
+            "numbers": [
+              4,
+              1,
+              5
+            ],
+            "joint_prob_pct": 0.14847087118783467
+          },
+          {
+            "combo": "3-1-5",
+            "numbers": [
+              3,
+              1,
+              5
+            ],
+            "joint_prob_pct": 0.14570945002983648
+          },
+          {
+            "combo": "1-1-5",
+            "numbers": [
+              1,
+              1,
+              5
+            ],
+            "joint_prob_pct": 0.1439028760852651
+          }
+        ]
+      },
+      {
+        "date": "2026-12-27",
+        "slot": "9:00 PM",
+        "model_top1": {
+          "EWMA_TS": "4-9-7",
+          "Markov_TS": "2-6-2",
+          "ARIMA_TS": "4-5-5",
+          "LogReg_ML": "3-1-5",
+          "HistGBDT_ML": "5-5-2",
+          "MLP_NeuralNet": "1-1-1",
+          "Ensemble_ML_TS": "4-1-5"
+        },
+        "ensemble_top3": [
+          {
+            "combo": "4-1-5",
+            "numbers": [
+              4,
+              1,
+              5
+            ],
+            "joint_prob_pct": 0.1516375784650764
+          },
+          {
+            "combo": "3-1-5",
+            "numbers": [
+              3,
+              1,
+              5
+            ],
+            "joint_prob_pct": 0.1516275228409355
+          },
+          {
+            "combo": "1-1-5",
+            "numbers": [
+              1,
+              1,
+              5
+            ],
+            "joint_prob_pct": 0.14787744911499787
+          }
+        ]
+      },
+      {
+        "date": "2026-12-28",
+        "slot": "2:00 PM",
+        "model_top1": {
+          "EWMA_TS": "4-9-7",
+          "Markov_TS": "2-6-2",
+          "ARIMA_TS": "4-5-5",
+          "LogReg_ML": "3-1-5",
+          "HistGBDT_ML": "5-5-2",
+          "MLP_NeuralNet": "1-1-1",
+          "Ensemble_ML_TS": "4-3-5"
+        },
+        "ensemble_top3": [
+          {
+            "combo": "4-3-5",
+            "numbers": [
+              4,
+              3,
+              5
+            ],
+            "joint_prob_pct": 0.15198758920224734
+          },
+          {
+            "combo": "4-3-7",
+            "numbers": [
+              4,
+              3,
+              7
+            ],
+            "joint_prob_pct": 0.15175245936914797
+          },
+          {
+            "combo": "4-1-5",
+            "numbers": [
+              4,
+              1,
+              5
+            ],
+            "joint_prob_pct": 0.1482921227399117
+          }
+        ]
+      },
+      {
+        "date": "2026-12-28",
+        "slot": "5:00 PM",
+        "model_top1": {
+          "EWMA_TS": "4-9-7",
+          "Markov_TS": "2-6-2",
+          "ARIMA_TS": "4-5-5",
+          "LogReg_ML": "3-1-5",
+          "HistGBDT_ML": "5-5-2",
+          "MLP_NeuralNet": "1-0-1",
+          "Ensemble_ML_TS": "4-3-7"
+        },
+        "ensemble_top3": [
+          {
+            "combo": "4-3-7",
+            "numbers": [
+              4,
+              3,
+              7
+            ],
+            "joint_prob_pct": 0.14485430705971686
+          },
+          {
+            "combo": "4-3-5",
+            "numbers": [
+              4,
+              3,
+              5
+            ],
+            "joint_prob_pct": 0.14370056730730985
+          },
+          {
+            "combo": "4-1-7",
+            "numbers": [
+              4,
+              1,
+              7
+            ],
+            "joint_prob_pct": 0.14357377783128863
+          }
+        ]
+      },
+      {
+        "date": "2026-12-28",
+        "slot": "9:00 PM",
+        "model_top1": {
+          "EWMA_TS": "4-9-7",
+          "Markov_TS": "2-6-2",
+          "ARIMA_TS": "4-5-5",
+          "LogReg_ML": "3-1-5",
+          "HistGBDT_ML": "5-5-2",
+          "MLP_NeuralNet": "1-0-1",
+          "Ensemble_ML_TS": "4-1-1"
+        },
+        "ensemble_top3": [
+          {
+            "combo": "4-1-1",
+            "numbers": [
+              4,
+              1,
+              1
+            ],
+            "joint_prob_pct": 0.14306986603391927
+          },
+          {
+            "combo": "4-1-5",
+            "numbers": [
+              4,
+              1,
+              5
+            ],
+            "joint_prob_pct": 0.1414401188999664
+          },
+          {
+            "combo": "4-1-7",
+            "numbers": [
+              4,
+              1,
+              7
+            ],
+            "joint_prob_pct": 0.14137642443701962
+          }
+        ]
+      }
+    ]
+  },
+  "2d": {
+    "code": "2d",
+    "name": "2D Lotto (EZ2)",
+    "date_range": [
+      "2022-08-01",
+      "2026-12-26"
+    ],
+    "last_draw": {
+      "date": "2026-12-26",
+      "time": "21:00",
+      "combo": "04-27"
+    },
+    "audit": {
+      "n_draws": 4773,
+      "chi2_total": 53.36140791954746,
+      "chi2_pvalue": 0.715134193435883,
+      "per_pos_chi2_pvalues": [
+        0.8788151036445078,
+        0.36391144753320703
+      ],
+      "lb_sum_lag1_p": 0.15001214745612057,
+      "lb_sum_lag10_p": 0.2729964242628357,
+      "exact_consec_repeats": 3,
+      "expected_consec_repeats": 4.965660770031217
+    },
+    "metrics": {
+      "Uniform_Baseline": {
+        "test_draws": 120,
+        "nll": 3.433987204485147,
+        "uniform_nll": 3.4339872044851463,
+        "ll_skill_pct": -2.220446049250313e-14,
+        "pos_accuracy_pct": 4.166666666666666,
+        "expected_pos_acc_pct": 3.225806451612903,
+        "exact_straight_hits": 0,
+        "rambolito_hits": 0,
+        "last2_exact_hits": 0
+      },
+      "EWMA_TS": {
+        "test_draws": 120,
+        "nll": 3.917557939101168,
+        "uniform_nll": 3.4339872044851463,
+        "ll_skill_pct": -14.081902634477728,
+        "pos_accuracy_pct": 4.166666666666666,
+        "expected_pos_acc_pct": 3.225806451612903,
+        "exact_straight_hits": 0,
+        "rambolito_hits": 0,
+        "last2_exact_hits": 0
+      },
+      "Markov_TS": {
+        "test_draws": 120,
+        "nll": 3.460605067343469,
+        "uniform_nll": 3.4339872044851463,
+        "ll_skill_pct": -0.7751299371050901,
+        "pos_accuracy_pct": 3.3333333333333335,
+        "expected_pos_acc_pct": 3.225806451612903,
+        "exact_straight_hits": 0,
+        "rambolito_hits": 0,
+        "last2_exact_hits": 0
+      },
+      "ARIMA_TS": {
+        "test_draws": 120,
+        "nll": 3.5703380335043806,
+        "uniform_nll": 3.4339872044851463,
+        "ll_skill_pct": -3.9706271718527697,
+        "pos_accuracy_pct": 2.083333333333333,
+        "expected_pos_acc_pct": 3.225806451612903,
+        "exact_straight_hits": 0,
+        "rambolito_hits": 0,
+        "last2_exact_hits": 0
+      },
+      "LogReg_ML": {
+        "test_draws": 120,
+        "nll": 3.4279789546320516,
+        "uniform_nll": 3.4339872044851463,
+        "ll_skill_pct": 0.17496424696187285,
+        "pos_accuracy_pct": 2.9166666666666665,
+        "expected_pos_acc_pct": 3.225806451612903,
+        "exact_straight_hits": 0,
+        "rambolito_hits": 0,
+        "last2_exact_hits": 0
+      },
+      "HistGBDT_ML": {
+        "test_draws": 120,
+        "nll": 3.4354706614733943,
+        "uniform_nll": 3.4339872044851463,
+        "ll_skill_pct": -0.04319925788629497,
+        "pos_accuracy_pct": 3.3333333333333335,
+        "expected_pos_acc_pct": 3.225806451612903,
+        "exact_straight_hits": 0,
+        "rambolito_hits": 0,
+        "last2_exact_hits": 0
+      },
+      "MLP_NeuralNet": {
+        "test_draws": 120,
+        "nll": 3.5513806945636994,
+        "uniform_nll": 3.4339872044851463,
+        "ll_skill_pct": -3.4185768055636556,
+        "pos_accuracy_pct": 2.5,
+        "expected_pos_acc_pct": 3.225806451612903,
+        "exact_straight_hits": 0,
+        "rambolito_hits": 0,
+        "last2_exact_hits": 0
+      },
+      "Ensemble_ML_TS": {
+        "test_draws": 120,
+        "nll": 3.4476042402053912,
+        "uniform_nll": 3.4339872044851463,
+        "ll_skill_pct": -0.39653717120611276,
+        "pos_accuracy_pct": 4.583333333333333,
+        "expected_pos_acc_pct": 3.225806451612903,
+        "exact_straight_hits": 0,
+        "rambolito_hits": 0,
+        "last2_exact_hits": 0
+      }
+    },
+    "forecasts": [
+      {
+        "date": "2026-12-27",
+        "slot": "2:00 PM",
+        "model_top1": {
+          "EWMA_TS": "14-29",
+          "Markov_TS": "21-31",
+          "ARIMA_TS": "17-15",
+          "LogReg_ML": "26-29",
+          "HistGBDT_ML": "29-31",
+          "MLP_NeuralNet": "03-23",
+          "Ensemble_ML_TS": "03-17"
+        },
+        "ensemble_top3": [
+          {
+            "combo": "03-17",
+            "numbers": [
+              3,
+              17
+            ],
+            "joint_prob_pct": 0.17166137979881887
+          },
+          {
+            "combo": "03-18",
+            "numbers": [
+              3,
+              18
+            ],
+            "joint_prob_pct": 0.17105289376245683
+          },
+          {
+            "combo": "03-16",
+            "numbers": [
+              3,
+              16
+            ],
+            "joint_prob_pct": 0.17092633554032888
+          }
+        ]
+      },
+      {
+        "date": "2026-12-27",
+        "slot": "5:00 PM",
+        "model_top1": {
+          "EWMA_TS": "14-29",
+          "Markov_TS": "21-31",
+          "ARIMA_TS": "17-15",
+          "LogReg_ML": "26-29",
+          "HistGBDT_ML": "29-30",
+          "MLP_NeuralNet": "03-17",
+          "Ensemble_ML_TS": "14-17"
+        },
+        "ensemble_top3": [
+          {
+            "combo": "14-17",
+            "numbers": [
+              14,
+              17
+            ],
+            "joint_prob_pct": 0.17352678772604999
+          },
+          {
+            "combo": "21-17",
+            "numbers": [
+              21,
+              17
+            ],
+            "joint_prob_pct": 0.16984699175195014
+          },
+          {
+            "combo": "03-17",
+            "numbers": [
+              3,
+              17
+            ],
+            "joint_prob_pct": 0.1656667664471806
+          }
+        ]
+      },
+      {
+        "date": "2026-12-27",
+        "slot": "9:00 PM",
+        "model_top1": {
+          "EWMA_TS": "14-29",
+          "Markov_TS": "21-31",
+          "ARIMA_TS": "17-15",
+          "LogReg_ML": "26-29",
+          "HistGBDT_ML": "29-30",
+          "MLP_NeuralNet": "03-12",
+          "Ensemble_ML_TS": "14-17"
+        },
+        "ensemble_top3": [
+          {
+            "combo": "14-17",
+            "numbers": [
+              14,
+              17
+            ],
+            "joint_prob_pct": 0.1654483207197231
+          },
+          {
+            "combo": "14-29",
+            "numbers": [
+              14,
+              29
+            ],
+            "joint_prob_pct": 0.1644936715703421
+          },
+          {
+            "combo": "14-16",
+            "numbers": [
+              14,
+              16
+            ],
+            "joint_prob_pct": 0.16412995137568803
+          }
+        ]
+      },
+      {
+        "date": "2026-12-28",
+        "slot": "2:00 PM",
+        "model_top1": {
+          "EWMA_TS": "14-29",
+          "Markov_TS": "21-31",
+          "ARIMA_TS": "17-15",
+          "LogReg_ML": "26-29",
+          "HistGBDT_ML": "29-30",
+          "MLP_NeuralNet": "07-20",
+          "Ensemble_ML_TS": "14-18"
+        },
+        "ensemble_top3": [
+          {
+            "combo": "14-18",
+            "numbers": [
+              14,
+              18
+            ],
+            "joint_prob_pct": 0.17274183589748993
+          },
+          {
+            "combo": "14-20",
+            "numbers": [
+              14,
+              20
+            ],
+            "joint_prob_pct": 0.17140621865424407
+          },
+          {
+            "combo": "14-17",
+            "numbers": [
+              14,
+              17
+            ],
+            "joint_prob_pct": 0.17140592167741694
+          }
+        ]
+      },
+      {
+        "date": "2026-12-28",
+        "slot": "5:00 PM",
+        "model_top1": {
+          "EWMA_TS": "14-29",
+          "Markov_TS": "21-31",
+          "ARIMA_TS": "17-15",
+          "LogReg_ML": "26-29",
+          "HistGBDT_ML": "29-30",
+          "MLP_NeuralNet": "07-20",
+          "Ensemble_ML_TS": "14-16"
+        },
+        "ensemble_top3": [
+          {
+            "combo": "14-16",
+            "numbers": [
+              14,
+              16
+            ],
+            "joint_prob_pct": 0.17205204224736215
+          },
+          {
+            "combo": "14-17",
+            "numbers": [
+              14,
+              17
+            ],
+            "joint_prob_pct": 0.1717449505234782
+          },
+          {
+            "combo": "14-18",
+            "numbers": [
+              14,
+              18
+            ],
+            "joint_prob_pct": 0.17114665257851502
+          }
+        ]
+      },
+      {
+        "date": "2026-12-28",
+        "slot": "9:00 PM",
+        "model_top1": {
+          "EWMA_TS": "14-29",
+          "Markov_TS": "21-31",
+          "ARIMA_TS": "17-15",
+          "LogReg_ML": "26-29",
+          "HistGBDT_ML": "29-30",
+          "MLP_NeuralNet": "07-17",
+          "Ensemble_ML_TS": "14-16"
+        },
+        "ensemble_top3": [
+          {
+            "combo": "14-16",
+            "numbers": [
+              14,
+              16
+            ],
+            "joint_prob_pct": 0.1736751330023984
+          },
+          {
+            "combo": "14-17",
+            "numbers": [
+              14,
+              17
+            ],
+            "joint_prob_pct": 0.1732905458859897
+          },
+          {
+            "combo": "14-18",
+            "numbers": [
+              14,
+              18
+            ],
+            "joint_prob_pct": 0.16970914997052647
+          }
+        ]
+      }
+    ]
+  }
+}

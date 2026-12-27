@@ -1,0 +1,64 @@
+name: Daily PCSO ML Forecast & Mobile Dashboard
+
+on:
+  schedule:
+    # 9:45 PM PHT = 13:45 UTC daily (runs right after 9 PM PCSO results publish)
+    - cron: "45 13 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pcso-pages"
+  cancel-in-progress: false
+
+jobs:
+  forecast:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Fetch latest PCSO results, score past picks & generate next-day forecasts
+        env:
+          PYTHONWARNINGS: ignore::RuntimeWarning
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python src/daily_runner.py
+          python src/visualize.py
+
+      - name: Commit updated data, ledger & mobile dashboard
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/ outputs/
+          git diff --staged --quiet || git commit -m "chore: daily PCSO forecast update ($(date -u +%F))"
+          git push
+
+      - name: Upload mobile dashboard artifact for GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: outputs/
+
+  deploy:
+    needs: forecast
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy mobile dashboard to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

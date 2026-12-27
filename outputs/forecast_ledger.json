@@ -1,0 +1,207 @@
+[
+  {
+    "code": "6-55",
+    "name": "Grand Lotto 6/55",
+    "draw_date": "2026-12-26",
+    "slot": "9:00 PM",
+    "pick_display": "18-20-23-29-42-48",
+    "actual": "15-20-21-32-37-41 (1/6)",
+    "won_prize": false,
+    "scored": true
+  },
+  {
+    "code": "6-42",
+    "name": "Lotto 6/42",
+    "draw_date": "2026-12-26",
+    "slot": "9:00 PM",
+    "pick_display": "15-18-28-31-33-35",
+    "actual": "01-16-29-30-33-40 (1/6)",
+    "won_prize": false,
+    "scored": true
+  },
+  {
+    "code": "6-58",
+    "name": "Ultra Lotto 6/58",
+    "draw_date": "2026-12-27",
+    "slot": "9:00 PM",
+    "ensemble_pick": [
+      12,
+      14,
+      21,
+      31,
+      47,
+      51
+    ],
+    "pick_display": "12-14-21-31-47-51",
+    "scored": false
+  },
+  {
+    "code": "6-49",
+    "name": "Super Lotto 6/49",
+    "draw_date": "2026-12-27",
+    "slot": "9:00 PM",
+    "ensemble_pick": [
+      7,
+      13,
+      29,
+      39,
+      41,
+      45
+    ],
+    "pick_display": "07-13-29-39-41-45",
+    "scored": false
+  },
+  {
+    "code": "6-55",
+    "name": "Grand Lotto 6/55",
+    "draw_date": "2026-12-28",
+    "slot": "9:00 PM",
+    "ensemble_pick": [
+      20,
+      23,
+      28,
+      36,
+      44,
+      48
+    ],
+    "pick_display": "20-23-28-36-44-48",
+    "scored": false
+  },
+  {
+    "code": "6-45",
+    "name": "Mega Lotto 6/45",
+    "draw_date": "2026-12-28",
+    "slot": "9:00 PM",
+    "ensemble_pick": [
+      6,
+      18,
+      24,
+      27,
+      29,
+      38
+    ],
+    "pick_display": "06-18-24-27-29-38",
+    "scored": false
+  },
+  {
+    "code": "6-42",
+    "name": "Lotto 6/42",
+    "draw_date": "2026-12-29",
+    "slot": "9:00 PM",
+    "ensemble_pick": [
+      15,
+      18,
+      28,
+      31,
+      34,
+      35
+    ],
+    "pick_display": "15-18-28-31-34-35",
+    "scored": false
+  },
+  {
+    "code": "3d",
+    "name": "3D Lotto (Swertres)",
+    "draw_date": "2026-12-27",
+    "slot": "2:00 PM",
+    "ensemble_pick": [
+      4,
+      1,
+      5
+    ],
+    "pick_display": "4-1-5",
+    "scored": false
+  },
+  {
+    "code": "3d",
+    "name": "3D Lotto (Swertres)",
+    "draw_date": "2026-12-27",
+    "slot": "5:00 PM",
+    "ensemble_pick": [
+      4,
+      1,
+      5
+    ],
+    "pick_display": "4-1-5",
+    "scored": false
+  },
+  {
+    "code": "3d",
+    "name": "3D Lotto (Swertres)",
+    "draw_date": "2026-12-27",
+    "slot": "9:00 PM",
+    "ensemble_pick": [
+      4,
+      1,
+      5
+    ],
+    "pick_display": "4-1-5",
+    "scored": false
+  },
+  {
+    "code": "2d",
+    "name": "2D Lotto (EZ2)",
+    "draw_date": "2026-12-27",
+    "slot": "2:00 PM",
+    "ensemble_pick": [
+      3,
+      17
+    ],
+    "pick_display": "03-17",
+    "scored": false
+  },
+  {
+    "code": "2d",
+    "name": "2D Lotto (EZ2)",
+    "draw_date": "2026-12-27",
+    "slot": "5:00 PM",
+    "ensemble_pick": [
+      14,
+      17
+    ],
+    "pick_display": "14-17",
+    "scored": false
+  },
+  {
+    "code": "2d",
+    "name": "2D Lotto (EZ2)",
+    "draw_date": "2026-12-27",
+    "slot": "9:00 PM",
+    "ensemble_pick": [
+      14,
+      17
+    ],
+    "pick_display": "14-17",
+    "scored": false
+  },
+  {
+    "code": "4d",
+    "name": "4D Lotto",
+    "draw_date": "2026-12-28",
+    "slot": "9:00 PM",
+    "ensemble_pick": [
+      5,
+      5,
+      3,
+      3
+    ],
+    "pick_display": "5-5-3-3",
+    "scored": false
+  },
+  {
+    "code": "6d",
+    "name": "6D Lotto",
+    "draw_date": "2026-12-29",
+    "slot": "9:00 PM",
+    "ensemble_pick": [
+      1,
+      5,
+      6,
+      6,
+      3,
+      4
+    ],
+    "pick_display": "1-5-6-6-3-4",
+    "scored": false
+  }
+]
