@@ -73,7 +73,13 @@
       48
     ],
     "pick_display": "20-23-28-36-44-48",
-    "scored": false
+    "scored": true,
+    "actual": "05-15-17-24-36-53 (1/6)",
+    "hits": 1,
+    "matched": [
+      36
+    ],
+    "won_prize": false
   },
   {
     "code": "6-45",
@@ -89,7 +95,14 @@
       38
     ],
     "pick_display": "06-18-24-27-29-38",
-    "scored": false
+    "scored": true,
+    "actual": "02-04-10-18-27-41 (2/6)",
+    "hits": 2,
+    "matched": [
+      18,
+      27
+    ],
+    "won_prize": false
   },
   {
     "code": "6-42",
@@ -218,7 +231,11 @@
       3
     ],
     "pick_display": "5-5-3-3",
-    "scored": false
+    "scored": true,
+    "actual": "8-4-3-9 (0)",
+    "exact_win": false,
+    "rambolito_win": false,
+    "won_prize": false
   },
   {
     "code": "6d",
@@ -279,7 +296,11 @@
       1
     ],
     "pick_display": "4-3-1",
-    "scored": false
+    "scored": true,
+    "actual": "2-4-2 (0)",
+    "exact_win": false,
+    "rambolito_win": false,
+    "won_prize": false
   },
   {
     "code": "3d",
@@ -292,7 +313,11 @@
       1
     ],
     "pick_display": "4-3-1",
-    "scored": false
+    "scored": true,
+    "actual": "2-4-0 (0)",
+    "exact_win": false,
+    "rambolito_win": false,
+    "won_prize": false
   },
   {
     "code": "3d",
@@ -305,7 +330,11 @@
       1
     ],
     "pick_display": "4-1-1",
-    "scored": false
+    "scored": true,
+    "actual": "1-6-5 (0)",
+    "exact_win": false,
+    "rambolito_win": false,
+    "won_prize": false
   },
   {
     "code": "2d",
@@ -317,7 +346,11 @@
       18
     ],
     "pick_display": "26-18",
-    "scored": false
+    "scored": true,
+    "actual": "30-01 (0)",
+    "exact_win": false,
+    "rambolito_win": false,
+    "won_prize": false
   },
   {
     "code": "2d",
@@ -329,7 +362,11 @@
       18
     ],
     "pick_display": "26-18",
-    "scored": false
+    "scored": true,
+    "actual": "16-16 (0)",
+    "exact_win": false,
+    "rambolito_win": false,
+    "won_prize": false
   },
   {
     "code": "2d",
@@ -341,6 +378,131 @@
       18
     ],
     "pick_display": "26-18",
+    "scored": true,
+    "actual": "06-15 (0)",
+    "exact_win": false,
+    "rambolito_win": false,
+    "won_prize": false
+  },
+  {
+    "code": "6-55",
+    "name": "Grand Lotto 6/55",
+    "draw_date": "2026-12-30",
+    "slot": "9:00 PM",
+    "ensemble_pick": [
+      18,
+      20,
+      23,
+      28,
+      30,
+      48
+    ],
+    "pick_display": "18-20-23-28-30-48",
+    "scored": false
+  },
+  {
+    "code": "6-45",
+    "name": "Mega Lotto 6/45",
+    "draw_date": "2026-12-30",
+    "slot": "9:00 PM",
+    "ensemble_pick": [
+      8,
+      19,
+      23,
+      27,
+      32,
+      38
+    ],
+    "pick_display": "08-19-23-27-32-38",
+    "scored": false
+  },
+  {
+    "code": "3d",
+    "name": "3D Lotto (Swertres)",
+    "draw_date": "2026-12-29",
+    "slot": "2:00 PM",
+    "ensemble_pick": [
+      4,
+      3,
+      5
+    ],
+    "pick_display": "4-3-5",
+    "scored": false
+  },
+  {
+    "code": "3d",
+    "name": "3D Lotto (Swertres)",
+    "draw_date": "2026-12-29",
+    "slot": "5:00 PM",
+    "ensemble_pick": [
+      4,
+      3,
+      5
+    ],
+    "pick_display": "4-3-5",
+    "scored": false
+  },
+  {
+    "code": "3d",
+    "name": "3D Lotto (Swertres)",
+    "draw_date": "2026-12-29",
+    "slot": "9:00 PM",
+    "ensemble_pick": [
+      4,
+      3,
+      5
+    ],
+    "pick_display": "4-3-5",
+    "scored": false
+  },
+  {
+    "code": "2d",
+    "name": "2D Lotto (EZ2)",
+    "draw_date": "2026-12-29",
+    "slot": "2:00 PM",
+    "ensemble_pick": [
+      14,
+      18
+    ],
+    "pick_display": "14-18",
+    "scored": false
+  },
+  {
+    "code": "2d",
+    "name": "2D Lotto (EZ2)",
+    "draw_date": "2026-12-29",
+    "slot": "5:00 PM",
+    "ensemble_pick": [
+      14,
+      16
+    ],
+    "pick_display": "14-16",
+    "scored": false
+  },
+  {
+    "code": "2d",
+    "name": "2D Lotto (EZ2)",
+    "draw_date": "2026-12-29",
+    "slot": "9:00 PM",
+    "ensemble_pick": [
+      22,
+      16
+    ],
+    "pick_display": "22-16",
+    "scored": false
+  },
+  {
+    "code": "4d",
+    "name": "4D Lotto",
+    "draw_date": "2026-12-30",
+    "slot": "9:00 PM",
+    "ensemble_pick": [
+      5,
+      5,
+      5,
+      5
+    ],
+    "pick_display": "5-5-5-5",
     "scored": false
   }
 ]
