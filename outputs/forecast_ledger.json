@@ -580,7 +580,11 @@
       51
     ],
     "pick_display": "12-14-31-45-47-51",
-    "scored": false
+    "scored": true,
+    "actual": "04-10-22-24-40-50 (0/6)",
+    "hits": 0,
+    "matched": [],
+    "won_prize": false
   },
   {
     "code": "6-49",
@@ -776,7 +780,11 @@
       38
     ],
     "pick_display": "18-24-27-31-34-38",
-    "scored": false
+    "scored": true,
+    "actual": "09-30-32-33-39-40 (0/6)",
+    "hits": 0,
+    "matched": [],
+    "won_prize": false
   },
   {
     "code": "3d",
@@ -889,7 +897,11 @@
       5
     ],
     "pick_display": "5-2-5-5",
-    "scored": false
+    "scored": true,
+    "actual": "1-5-1-9 (0)",
+    "exact_win": false,
+    "rambolito_win": false,
+    "won_prize": false
   },
   {
     "code": "6-49",
@@ -934,7 +946,11 @@
       5
     ],
     "pick_display": "6-6-5",
-    "scored": false
+    "scored": true,
+    "actual": "5-7-4 (0)",
+    "exact_win": false,
+    "rambolito_win": false,
+    "won_prize": false
   },
   {
     "code": "3d",
@@ -947,7 +963,11 @@
       5
     ],
     "pick_display": "6-6-5",
-    "scored": false
+    "scored": true,
+    "actual": "2-6-4 (0)",
+    "exact_win": false,
+    "rambolito_win": false,
+    "won_prize": false
   },
   {
     "code": "3d",
@@ -960,7 +980,11 @@
       5
     ],
     "pick_display": "6-6-5",
-    "scored": false
+    "scored": true,
+    "actual": "4-9-9 (0)",
+    "exact_win": false,
+    "rambolito_win": false,
+    "won_prize": false
   },
   {
     "code": "2d",
@@ -972,7 +996,11 @@
       12
     ],
     "pick_display": "14-12",
-    "scored": false
+    "scored": true,
+    "actual": "12-27 (0)",
+    "exact_win": false,
+    "rambolito_win": false,
+    "won_prize": false
   },
   {
     "code": "2d",
@@ -984,7 +1012,11 @@
       12
     ],
     "pick_display": "14-12",
-    "scored": false
+    "scored": true,
+    "actual": "08-15 (0)",
+    "exact_win": false,
+    "rambolito_win": false,
+    "won_prize": false
   },
   {
     "code": "2d",
@@ -996,7 +1028,11 @@
       12
     ],
     "pick_display": "14-12",
-    "scored": false
+    "scored": true,
+    "actual": "04-28 (0)",
+    "exact_win": false,
+    "rambolito_win": false,
+    "won_prize": false
   },
   {
     "code": "6d",
@@ -1012,6 +1048,127 @@
       4
     ],
     "pick_display": "6-5-4-6-4-4",
+    "scored": false
+  },
+  {
+    "code": "6-58",
+    "name": "Ultra Lotto 6/58",
+    "draw_date": "2027-01-03",
+    "slot": "9:00 PM",
+    "ensemble_pick": [
+      12,
+      14,
+      31,
+      42,
+      47,
+      51
+    ],
+    "pick_display": "12-14-31-42-47-51",
+    "scored": false
+  },
+  {
+    "code": "6-45",
+    "name": "Mega Lotto 6/45",
+    "draw_date": "2027-01-04",
+    "slot": "9:00 PM",
+    "ensemble_pick": [
+      8,
+      18,
+      27,
+      31,
+      34,
+      38
+    ],
+    "pick_display": "08-18-27-31-34-38",
+    "scored": false
+  },
+  {
+    "code": "3d",
+    "name": "3D Lotto (Swertres)",
+    "draw_date": "2027-01-02",
+    "slot": "2:00 PM",
+    "ensemble_pick": [
+      4,
+      4,
+      3
+    ],
+    "pick_display": "4-4-3",
+    "scored": false
+  },
+  {
+    "code": "3d",
+    "name": "3D Lotto (Swertres)",
+    "draw_date": "2027-01-02",
+    "slot": "5:00 PM",
+    "ensemble_pick": [
+      6,
+      4,
+      3
+    ],
+    "pick_display": "6-4-3",
+    "scored": false
+  },
+  {
+    "code": "3d",
+    "name": "3D Lotto (Swertres)",
+    "draw_date": "2027-01-02",
+    "slot": "9:00 PM",
+    "ensemble_pick": [
+      6,
+      6,
+      5
+    ],
+    "pick_display": "6-6-5",
+    "scored": false
+  },
+  {
+    "code": "2d",
+    "name": "2D Lotto (EZ2)",
+    "draw_date": "2027-01-02",
+    "slot": "2:00 PM",
+    "ensemble_pick": [
+      7,
+      12
+    ],
+    "pick_display": "07-12",
+    "scored": false
+  },
+  {
+    "code": "2d",
+    "name": "2D Lotto (EZ2)",
+    "draw_date": "2027-01-02",
+    "slot": "5:00 PM",
+    "ensemble_pick": [
+      26,
+      12
+    ],
+    "pick_display": "26-12",
+    "scored": false
+  },
+  {
+    "code": "2d",
+    "name": "2D Lotto (EZ2)",
+    "draw_date": "2027-01-02",
+    "slot": "9:00 PM",
+    "ensemble_pick": [
+      26,
+      12
+    ],
+    "pick_display": "26-12",
+    "scored": false
+  },
+  {
+    "code": "4d",
+    "name": "4D Lotto",
+    "draw_date": "2027-01-04",
+    "slot": "9:00 PM",
+    "ensemble_pick": [
+      1,
+      2,
+      5,
+      5
+    ],
+    "pick_display": "1-2-5-5",
     "scored": false
   }
 ]
