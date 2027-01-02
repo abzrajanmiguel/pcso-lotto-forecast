@@ -1,15 +1,4 @@
-# PCSO Daily Forecast (2027-01-02 05:02 PHT)
-
-SCORED RESULTS:
-- Ultra Lotto 6/58 (2027-01-01): Miss | 04-10-22-24-40-50 (0/6)
-- Mega Lotto 6/45 (2027-01-01): Miss | 09-30-32-33-39-40 (0/6)
-- 4D Lotto (2027-01-01): Miss | 1-5-1-9 (0)
-- 3D Lotto (Swertres) (2027-01-01): Miss | 5-7-4 (0)
-- 3D Lotto (Swertres) (2027-01-01): Miss | 2-6-4 (0)
-- 3D Lotto (Swertres) (2027-01-01): Miss | 4-9-9 (0)
-- 2D Lotto (EZ2) (2027-01-01): Miss | 12-27 (0)
-- 2D Lotto (EZ2) (2027-01-01): Miss | 08-15 (0)
-- 2D Lotto (EZ2) (2027-01-01): Miss | 04-28 (0)
+# PCSO Daily Forecast (2027-01-02 19:17 PHT)
 
 NEXT DRAWS (2027-01-02):
 - 2027-01-02 2:00 PM 2D Lotto (EZ2): 07-12
