@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import html as html_lib
 import json
 import os
 import urllib.request
@@ -17,6 +18,10 @@ from digit_pipeline import DIGIT_GAMES, load_all_digit_games, run_digit_experime
 
 PHT = timezone(timedelta(hours=8))
 RAW_BASE = "https://raw.githubusercontent.com/kimken147/pcso-results-data/main/data/results"
+DEFAULT_GSHEET_URL = (
+    "https://docs.google.com/spreadsheets/d/"
+    "161XMZGttYEQHct0xMgyt4hW5f7Te7s2DFw4rA0y7YUk/edit?usp=drivesdk"
+)
 JSON_FILES = [
     "6-58.json", "6-55.json", "6-49.json", "6-45.json", "6-42.json",
     "6d.json", "4d.json", "swertres.json", "ez2.json",
@@ -113,31 +118,66 @@ def score_ledger(
 
 def render_mobile_html(digest_data: Dict[str, Any], out_html: Path) -> None:
     """Write a clean, installable mobile-first HTML dashboard for GitHub Pages."""
+    esc = html_lib.escape
+    gsheet_url = os.environ.get("GSHEET_URL", "").strip() or DEFAULT_GSHEET_URL
+
     cards_html = []
     for item in digest_data["upcoming"]:
         cat = "jackpot" if item["code"].startswith("6-") else "digit"
         cards_html.append(
             f"<div class='card' data-cat='{cat}'>"
-            f"<div class='row-top'><span class='tag'>{item['draw_date']} · {item['slot']}</span>"
+            f"<div class='row-top'><span class='tag'>{esc(str(item['draw_date']))} · {esc(str(item['slot']))}</span>"
             f"<span class='pill {cat}'>{'JACKPOT' if cat == 'jackpot' else 'DIGIT'}</span></div>"
-            f"<h3>{item['name']}</h3>"
-            f"<div class='pick'>{item['pick_display']}</div>"
-            f"<div class='sub'>{item['extra']}</div></div>"
+            f"<h3>{esc(str(item['name']))}</h3>"
+            f"<div class='pick'>{esc(str(item['pick_display']))}</div>"
+            f"<div class='sub'>{esc(str(item['extra']))}</div></div>"
         )
 
     scored = digest_data["recent_scored"]
-    wins = sum(1 for e in scored if e.get("won_prize"))
+    slot_rank = {"2:00 PM": 0, "5:00 PM": 1, "9:00 PM": 2}
+    hit_entries = sorted(
+        [e for e in scored if e.get("won_prize")],
+        key=lambda e: (e.get("draw_date", ""), slot_rank.get(e.get("slot", "9:00 PM"), 2)),
+        reverse=True,
+    )
+    wins = len(hit_entries)
+
     recent_rows = []
     for item in scored[-15:][::-1]:
         badge = "WIN" if item.get("won_prize") else "MISS"
         cls = "win" if item.get("won_prize") else "miss"
         recent_rows.append(
-            f"<tr><td>{item['draw_date']}<br><span class='muted'>{item.get('slot', '9:00 PM')}</span></td>"
-            f"<td>{item['name']}</td>"
-            f"<td><code>{item['pick_display']}</code></td>"
-            f"<td><code>{item.get('actual', '')}</code></td>"
+            f"<tr><td>{esc(str(item['draw_date']))}<br><span class='muted'>{esc(str(item.get('slot', '9:00 PM')))}</span></td>"
+            f"<td>{esc(str(item['name']))}</td>"
+            f"<td><code>{esc(str(item['pick_display']))}</code></td>"
+            f"<td><code>{esc(str(item.get('actual', '')))}</code></td>"
             f"<td><span class='badge {cls}'>{badge}</span></td></tr>"
         )
+
+    hit_rows = []
+    for item in hit_entries:
+        matched = item.get("matched")
+        if matched:
+            match_label = "-".join(f"{int(x):02d}" for x in matched)
+        elif item.get("exact_win"):
+            match_label = "EXACT"
+        elif item.get("rambolito_win"):
+            match_label = "RAMBOL"
+        else:
+            match_label = "WIN"
+        hit_rows.append(
+            f"<tr><td>{esc(str(item['draw_date']))}<br><span class='muted'>{esc(str(item.get('slot', '9:00 PM')))}</span></td>"
+            f"<td>{esc(str(item['name']))}</td>"
+            f"<td><code>{esc(str(item['pick_display']))}</code></td>"
+            f"<td><code>{esc(str(item.get('actual', '')))}</code></td>"
+            f"<td><span class='badge win'>{esc(match_label)}</span></td></tr>"
+        )
+
+    hits_summary = f"{wins} prize hit{'s' if wins != 1 else ''} out of {len(scored)} live draws scored"
+    hits_table_body = (
+        "".join(hit_rows)
+        or '<tr><td colspan="5" class="empty-state">No prize hits recorded yet.</td></tr>'
+    )
 
     html = f"""<!doctype html>
 <html lang="en">
@@ -148,7 +188,7 @@ def render_mobile_html(digest_data: Dict[str, Any], out_html: Path) -> None:
 <meta name="theme-color" content="#0f172a" />
 <title>PCSO Lotto ML &amp; Time-Series Tracker</title>
 <style>
-  :root {{ --bg:#0f172a; --card:#1e293b; --border:#334155; --text:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; --gold:#fde047; }}
+  :root {{ --bg:#0f172a; --card:#1e293b; --border:#334155; --text:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; --gold:#fde047; --green:#22c55e; }}
   * {{ box-sizing:border-box; }}
   body {{ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); margin:0; padding:16px 14px 40px; }}
   .wrap {{ max-width:720px; margin:0 auto; }}
@@ -158,6 +198,13 @@ def render_mobile_html(digest_data: Dict[str, Any], out_html: Path) -> None:
   .stat {{ background:var(--card); border:1px solid var(--border); border-radius:10px; padding:10px; text-align:center; }}
   .stat .num {{ font-size:1.15rem; font-weight:700; color:var(--accent); }}
   .stat .lbl {{ font-size:0.72rem; color:var(--muted); margin-top:2px; }}
+  .stat-btn {{ font:inherit; color:inherit; cursor:pointer; width:100%; transition:border-color 0.15s ease, transform 0.12s ease, background-color 0.15s ease; border-color:#16a34a66; }}
+  .stat-btn .num {{ color:var(--green); }}
+  .stat-btn .lbl {{ color:#cbd5e1; }}
+  .stat-btn .hint {{ color:var(--green); font-size:0.7rem; }}
+  .stat-btn:hover {{ border-color:var(--green); background:#233247; }}
+  .stat-btn:active {{ transform:scale(0.98); }}
+  .stat-btn:focus-visible {{ outline:2px solid var(--green); outline-offset:2px; }}
   .tabs {{ display:flex; gap:8px; margin-bottom:14px; }}
   .tab {{ flex:1; background:var(--card); color:var(--muted); border:1px solid var(--border); border-radius:999px; padding:8px 10px; font-size:0.82rem; font-weight:600; cursor:pointer; }}
   .tab.active {{ background:var(--accent); color:#0f172a; border-color:var(--accent); }}
@@ -179,23 +226,44 @@ def render_mobile_html(digest_data: Dict[str, Any], out_html: Path) -> None:
   th {{ color:var(--muted); font-weight:600; }}
   code {{ font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.78rem; }}
   .muted {{ color:var(--muted); font-size:0.72rem; }}
-  .badge {{ padding:2px 8px; border-radius:999px; font-weight:700; font-size:0.7rem; }}
+  .badge {{ padding:2px 8px; border-radius:999px; font-weight:700; font-size:0.7rem; white-space:nowrap; }}
   .win {{ background:#16a34a; color:#fff; }}
   .miss {{ background:#475569; color:#e2e8f0; }}
   details {{ margin-top:18px; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:12px; }}
   summary {{ font-weight:600; font-size:0.9rem; cursor:pointer; color:var(--accent); }}
   details img {{ width:100%; border-radius:8px; margin-top:10px; background:#fff; }}
   .note {{ margin-top:16px; font-size:0.76rem; color:var(--muted); line-height:1.45; }}
+  .footer-actions {{ margin-top:18px; display:flex; justify-content:center; }}
+  .sheet-btn {{ display:inline-flex; align-items:center; justify-content:center; gap:8px; width:100%; background:#16a34a1f; color:#86efac; border:1px solid #22c55e80; border-radius:12px; padding:12px 16px; font-size:0.88rem; font-weight:600; text-decoration:none; transition:background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease; }}
+  .sheet-btn:hover {{ background:#16a34a33; border-color:var(--green); color:#dcfce7; }}
+  .sheet-btn:active {{ transform:scale(0.99); }}
+  .sheet-btn:focus-visible {{ outline:2px solid var(--green); outline-offset:2px; }}
+  .sheet-btn svg {{ width:18px; height:18px; flex-shrink:0; }}
+  dialog {{ width:min(680px, calc(100vw - 24px)); max-height:min(82vh, 640px); padding:0; border:1px solid var(--border); border-radius:14px; background:var(--bg); color:var(--text); box-shadow:0 20px 50px rgba(0, 0, 0, 0.55); }}
+  dialog[open] {{ display:flex; flex-direction:column; }}
+  dialog:modal {{ overscroll-behavior:contain; }}
+  dialog::backdrop {{ background:rgba(2, 6, 23, 0.72); backdrop-filter:blur(4px); overflow:hidden; overscroll-behavior:contain; }}
+  .dialog-head {{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; padding:14px 16px 10px; border-bottom:1px solid var(--border); background:var(--card); }}
+  .dialog-head h1 {{ font-size:1.05rem; margin:0; }}
+  .dialog-sub {{ font-size:0.76rem; color:var(--muted); margin-top:3px; }}
+  .dialog-close {{ background:transparent; color:var(--muted); border:1px solid var(--border); border-radius:8px; width:32px; height:32px; font-size:1.15rem; line-height:1; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }}
+  .dialog-close:hover {{ color:var(--text); border-color:var(--accent); }}
+  .dialog-close:focus-visible {{ outline:2px solid var(--accent); outline-offset:2px; }}
+  .dialog-body {{ padding:12px 16px 16px; overflow-y:auto; }}
+  .empty-state {{ text-align:center; color:var(--muted); padding:20px 8px; }}
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>PCSO Lotto ML &amp; Time-Series Tracker</h1>
-  <div class="meta">Updated {digest_data['generated_at']} PHT · All 9 Official PCSO Games</div>
+  <div class="meta">Updated {esc(str(digest_data['generated_at']))} PHT · All 9 Official PCSO Games</div>
   <div class="stats">
     <div class="stat"><div class="num">9</div><div class="lbl">Games Modeled</div></div>
     <div class="stat"><div class="num">{len(scored)}</div><div class="lbl">Live Draws Scored</div></div>
-    <div class="stat"><div class="num">{wins}</div><div class="lbl">Prize Hits</div></div>
+    <button type="button" class="stat stat-btn" id="prize-hits-btn" aria-haspopup="dialog" aria-controls="hits-dialog">
+      <div class="num">{wins}</div>
+      <div class="lbl">Prize Hits <span class="hint" aria-hidden="true">&#9656;</span></div>
+    </button>
   </div>
   <div class="tabs">
     <button class="tab active" onclick="filterCat('all', this)">All ({len(digest_data['upcoming'])})</button>
@@ -217,7 +285,38 @@ def render_mobile_html(digest_data: Dict[str, Any], out_html: Path) -> None:
     <img src="arima_sum_658.png" alt="ARIMA 6/58 draw sum forecast" loading="lazy" />
   </details>
   <div class="note">Statistical &amp; ML benchmark only. Walk-forward validation confirms PCSO draws behave like a memoryless random process—every combination has identical true mathematical odds.</div>
+  <div class="footer-actions">
+    <a class="sheet-btn" href="{esc(gsheet_url, quote=True)}" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+        <path d="M3 9h18M3 15h18M9 3v18"></path>
+      </svg>
+      <span>Open Time-Series Google Sheet</span>
+      <span aria-hidden="true">&#8599;</span>
+    </a>
+  </div>
 </div>
+
+<dialog id="hits-dialog" closedby="any" aria-labelledby="hits-dialog-title">
+  <div class="dialog-head">
+    <div>
+      <h1 id="hits-dialog-title">Prize Hits History ({wins})</h1>
+      <div class="dialog-sub">{esc(hits_summary)}</div>
+    </div>
+    <form method="dialog">
+      <button type="submit" class="dialog-close" aria-label="Close prize hits history" autofocus>&times;</button>
+    </form>
+  </div>
+  <div class="dialog-body">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Date</th><th>Game</th><th>Pick</th><th>Actual</th><th>Hit</th></tr></thead>
+        <tbody>{hits_table_body}</tbody>
+      </table>
+    </div>
+  </div>
+</dialog>
+
 <script>
 function filterCat(cat, btn) {{
   document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
@@ -225,6 +324,22 @@ function filterCat(cat, btn) {{
   document.querySelectorAll('.card').forEach(c => {{
     c.classList.toggle('hidden', cat !== 'all' && c.dataset.cat !== cat);
   }});
+}}
+
+const hitsBtn = document.getElementById('prize-hits-btn');
+const hitsDialog = document.getElementById('hits-dialog');
+if (hitsBtn && hitsDialog) {{
+  hitsBtn.addEventListener('click', () => hitsDialog.showModal());
+  hitsDialog.addEventListener('close', () => {{ hitsDialog.returnValue = ''; }});
+  if (!('closedBy' in HTMLDialogElement.prototype)) {{
+    const outside = (e, dialog) => {{
+      const r = dialog.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    }};
+    let pressedOutside = false;
+    hitsDialog.addEventListener('pointerdown', (e) => {{ pressedOutside = outside(e, hitsDialog); }});
+    hitsDialog.addEventListener('pointerup', (e) => {{ if (pressedOutside && outside(e, hitsDialog)) hitsDialog.close(); }});
+  }}
 }}
 </script>
 </body></html>"""
